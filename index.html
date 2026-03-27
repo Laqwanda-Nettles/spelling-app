@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spell Sprout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Spelling Practice For Kids</p>
+        <h1>Grow your word garden with every correct spelling.</h1>
+        <p class="hero-text">
+          Add your spelling words, listen to each one out loud, then type the answer to earn stars and grow cheerful little sprouts.
+        </p>
+      </div>
+      <div class="hero-badges" aria-label="progress highlights">
+        <div class="badge">
+          <span class="badge-number" id="starCount">0</span>
+          <span class="badge-label">Stars</span>
+        </div>
+        <div class="badge">
+          <span class="badge-number" id="roundCount">0</span>
+          <span class="badge-label">Rounds</span>
+        </div>
+        <div class="badge">
+          <span class="badge-number" id="streakCount">0</span>
+          <span class="badge-label">Streak</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <section class="panel setup-panel">
+        <div class="panel-heading">
+          <h2>1. Add Study Words</h2>
+          <p>Type one word at a time or paste a list separated by commas or new lines.</p>
+        </div>
+
+        <label class="label" for="wordInput">Study words</label>
+        <textarea id="wordInput" rows="8" placeholder="example&#10;because&#10;friend&#10;beautiful"></textarea>
+
+        <div class="setup-actions">
+          <button id="loadWordsButton" class="primary-button">Load Words</button>
+          <button id="demoWordsButton" class="secondary-button" type="button">Try Demo List</button>
+        </div>
+
+        <div class="word-bank">
+          <div class="word-bank-header">
+            <h3>Word Bank</h3>
+            <span id="wordCountPill" class="pill">0 words</span>
+          </div>
+          <ul id="wordList" class="word-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="panel-heading">
+          <h2>2. Play The Spelling Game</h2>
+          <p>Listen, spell, and check your answer. Correct words help your garden bloom.</p>
+        </div>
+
+        <div class="garden-card" aria-live="polite">
+          <div class="garden-sky"></div>
+          <div class="garden-ground"></div>
+          <div id="plant" class="plant plant-seed" aria-hidden="true">
+            <div class="stem"></div>
+            <div class="leaf leaf-left"></div>
+            <div class="leaf leaf-right"></div>
+            <div class="flower"></div>
+          </div>
+          <p id="encouragement" class="encouragement">Load some words to start your garden adventure.</p>
+        </div>
+
+        <div class="game-controls">
+          <div class="prompt-row">
+            <button id="listenButton" class="icon-button" type="button">Listen To Word</button>
+            <button id="hintButton" class="ghost-button" type="button">Show Hint</button>
+          </div>
+
+          <label class="label" for="answerInput">Type the spelling</label>
+          <input id="answerInput" type="text" autocomplete="off" placeholder="Spell the word here">
+
+          <div class="action-row">
+            <button id="checkButton" class="primary-button" type="button">Check My Answer</button>
+            <button id="nextButton" class="secondary-button" type="button">Next Word</button>
+          </div>
+
+          <div id="feedback" class="feedback neutral">Your word will appear here after you press listen.</div>
+          <div id="hint" class="hint" hidden></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
